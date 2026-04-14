@@ -1,0 +1,77 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "A user of the application, including their role.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "The Firebase Auth UID" },
+        "email": { "type": "string", "format": "email", "description": "The user's email address" },
+        "name": { "type": "string", "description": "The user's display name" },
+        "role": { "type": "string", "enum": ["user", "admin"], "description": "The user's role" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    },
+    "Brand": {
+      "title": "Brand",
+      "description": "A brand of devices (e.g., Apple, Samsung).",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Brand name" },
+        "slug": { "type": "string", "description": "URL-friendly slug" },
+        "logoUrl": { "type": "string", "description": "URL to the brand logo" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug"]
+    },
+    "Device": {
+      "title": "Device",
+      "description": "A specific device model (e.g., iPhone 13 Pro).",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Device name" },
+        "slug": { "type": "string", "description": "URL-friendly slug" },
+        "brandId": { "type": "string", "description": "ID of the parent brand" },
+        "imageUrl": { "type": "string", "description": "URL to the device image" },
+        "releaseYear": { "type": "number", "description": "Year the device was released" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "brandId"]
+    },
+    "Part": {
+      "title": "Part",
+      "description": "A replacement part for a device.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Part name" },
+        "sku": { "type": "string", "description": "Stock Keeping Unit" },
+        "deviceId": { "type": "string", "description": "ID of the compatible device" },
+        "category": { "type": "string", "description": "Category (e.g., Screen, Battery)" },
+        "price": { "type": "number", "description": "Price in USD" },
+        "stock": { "type": "number", "description": "Current stock level" },
+        "imageUrl": { "type": "string", "description": "URL to the part image" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "sku", "deviceId", "category", "price", "stock"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Stores user profiles and roles."
+    },
+    "/brands/{brandId}": {
+      "schema": { "$ref": "#/entities/Brand" },
+      "description": "Stores device brands."
+    },
+    "/devices/{deviceId}": {
+      "schema": { "$ref": "#/entities/Device" },
+      "description": "Stores devices."
+    },
+    "/parts/{partId}": {
+      "schema": { "$ref": "#/entities/Part" },
+      "description": "Stores replacement parts."
+    }
+  }
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "sku_ip17pm_oled",
+    "brand": "Apple",
+    "model": "iPhone 17 Pro Max",
+    "model_number": "A3257",
+    "description": "CellTech Pro-Series OLED for iPhone 17 Pro Max (A3257)",
+    "price_cents": 14999
+  },
+  {
+    "id": "sku_ip17p_oled",
+    "brand": "Apple",
+    "model": "iPhone 17 Pro",
+    "model_number": "A3256",
+    "description": "CellTech Pro-Series OLED for iPhone 17 Pro (A3256)",
+    "price_cents": 13999
+  },
+  {
+    "id": "sku_ip17_oled",
+    "brand": "Apple",
+    "model": "iPhone 17",
+    "model_number": "A3258",
+    "description": "CellTech Pro-Series OLED for iPhone 17 (A3258)",
+    "price_cents": 11999
+  },
+  {
+    "id": "sku_ip17e_oled",
+    "brand": "Apple",
+    "model": "iPhone 17e",
+    "model_number": "A3575",
+    "description": "CellTech Pro-Series OLED for iPhone 17e (A3575)",
+    "price_cents": 10999
+  },
+  {
+    "id": "sku_ipair_oled",
+    "brand": "Apple",
+    "model": "iPhone Air",
+    "model_number": "A3260",
+    "description": "CellTech Pro-Series OLED for iPhone Air (A3260)",
+    "price_cents": 12999
+  },
+  {
+    "id": "sku_ip16e_oled",
+    "brand": "Apple",
+    "model": "iPhone 16e",
+    "model_number": "A3212",
+    "description": "CellTech Pro-Series OLED for iPhone 16e (A3212)",
+    "price_cents": 9999
+  }
+]
