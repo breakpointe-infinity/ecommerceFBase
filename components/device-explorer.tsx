@@ -34,10 +34,7 @@ import {
 } from "@/components/ui/accordion"
 import {
   Select,
-  SelectContent,
   SelectItem,
-  SelectTrigger,
-  SelectValue,
 } from "@/components/ui/select"
 import {
   BrandCard,
@@ -372,15 +369,10 @@ export function DeviceExplorer() {
                   {/* Order by Model Filter */}
                   <div className="flex items-center gap-2">
                     <span className="text-sm text-muted-foreground whitespace-nowrap">Sort by:</span>
-                    <Select value={deviceSort} onValueChange={(val) => updateUrl({ sort: val })}>
-                      <SelectTrigger className="w-[160px]">
-                        <SelectValue placeholder="Sort order" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="newest">Newest First</SelectItem>
-                        <SelectItem value="name-asc">Name (A-Z)</SelectItem>
-                        <SelectItem value="name-desc">Name (Z-A)</SelectItem>
-                      </SelectContent>
+                    <Select value={deviceSort} onChange={(e) => updateUrl({ sort: e.target.value })} className="w-[160px]">
+                      <SelectItem value="newest">Newest First</SelectItem>
+                      <SelectItem value="name-asc">Name (A-Z)</SelectItem>
+                      <SelectItem value="name-desc">Name (Z-A)</SelectItem>
                     </Select>
                   </div>
                 </div>
@@ -431,15 +423,10 @@ export function DeviceExplorer() {
                     
                     <div className="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-end">
                       <span className="text-sm text-muted-foreground whitespace-nowrap">Per page:</span>
-                      <Select value={partsPerPage.toString()} onValueChange={(val) => updateUrl({ limit: val })}>
-                        <SelectTrigger className="w-[80px]">
-                          <SelectValue placeholder="12" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="12">12</SelectItem>
-                          <SelectItem value="24">24</SelectItem>
-                          <SelectItem value="48">48</SelectItem>
-                        </SelectContent>
+                      <Select value={partsPerPage.toString()} onChange={(e) => updateUrl({ limit: e.target.value })} className="w-[80px]">
+                        <SelectItem value="12">12</SelectItem>
+                        <SelectItem value="24">24</SelectItem>
+                        <SelectItem value="48">48</SelectItem>
                       </Select>
                     </div>
                   </div>
